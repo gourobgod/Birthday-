@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>For Prothoma</title>
+<style>
+:root{color-scheme:dark;--bg:#080808;--fg:#f4f0e9;--soft:#c7beb3;--muted:#8d857c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 38%,#292522 0%,#121110 42%,#080808 78%);color:var(--fg);font-family:Georgia,"Times New Roman",serif;display:grid;place-items:center;overflow-x:hidden}
+main{position:relative;width:min(680px,100%);padding:40px 25px 55px;text-align:center}
+.eyebrow{font:10px Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.line{height:1px;width:42px;background:#83796e;margin:24px auto}
+h1{font-weight:400;font-size:clamp(54px,13vw,96px);letter-spacing:-.06em;margin:20px 0 10px}
+.subtitle{font-style:italic;color:var(--soft);font-size:19px}
+.panel{display:none;max-width:490px;margin:38px auto 0;animation:rise .8s ease both}
+.panel.active{display:block}
+.message{font-size:clamp(18px,4vw,22px);line-height:1.85;color:#e6e0d8}
+button{margin-top:30px;padding:15px 23px;border:1px solid #958a7e;background:transparent;color:var(--fg);font:10px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:.2s}
+button:hover{background:var(--fg);color:var(--bg)}
+button:focus-visible{outline:2px solid white;outline-offset:5px}
+.invite{margin-top:32px;padding:24px 18px;border:1px solid #514a43}
+.invite .question{font-size:clamp(23px,5vw,30px);line-height:1.5;font-style:italic}
+.invite .small{font:10px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:15px}
+footer{margin-top:52px;font:9px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#706960}
+.spark{position:fixed;width:2px;height:2px;border-radius:50%;background:#eee2d5;opacity:.1;animation:twinkle 5s ease-in-out infinite;pointer-events:none}
+@keyframes rise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@keyframes twinkle{0%,100%{opacity:.08}50%{opacity:.65}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">A little something, made for you</div>
+  <div class="line"></div>
+  <section id="start" class="panel active">
+    <div class="eyebrow">For</div>
+    <h1>Prothoma</h1>
+    <div class="subtitle">A small surprise on your special day.</div>
+    <button type="button" data-next="wish">Open your surprise</button>
+  </section>
+
+  <section id="wish" class="panel">
+    <div class="eyebrow">First, a wish</div>
+    <h1 style="font-size:clamp(43px,10vw,72px)">Happy Birthday</h1>
+    <p class="message">May this year be gentle with you. May it bring you peaceful mornings, unexpected laughter, beautiful little moments, and every good thing your heart has been hoping for.</p>
+    <button type="button" data-next="letter">There's a little more</button>
+  </section>
+
+  <section id="letter" class="panel">
+    <div class="eyebrow">A little letter</div>
+    <div class="line"></div>
+    <div class="message">
+      <p>Dear Prothoma,</p>
+      <p>I hope you always remember how much loveliness you bring into the world just by being yourself. You deserve kindness, calm days, big dreams, and people who make you feel appreciated.</p>
+      <p>I'm genuinely glad our paths crossed. I hope the coming year gives you countless reasons to smile, and memories you'll want to keep close.</p>
+      <p>Have the happiest birthday. Keep being wonderfully you.</p>
+    </div>
+    <button type="button" data-next="invite">One last thing...</button>
+  </section>
+
+  <section id="invite" class="panel">
+    <div class="eyebrow">A small invitation</div>
+    <div class="line"></div>
+    <div class="invite">
+      <div class="question">Would you like to go for a morning walk with me tomorrow?</div>
+      <div class="small">Just a peaceful walk and a little conversation.</div>
+    </div>
+    <p class="message" style="font-size:15px;color:var(--soft);margin-top:22px">No pressure at all — only if you'd like to.</p>
+    <div class="line"></div>
+    <div class="subtitle">Wishing you a beautiful year ahead. ♡</div>
+  </section>
+  <footer>Made with care · for Prothoma</footer>
+</main>
+<script>
+document.querySelectorAll('[data-next]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    document.querySelectorAll('.panel').forEach(panel=>panel.classList.remove('active'));
+    document.getElementById(button.dataset.next).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+for(let i=0;i<44;i++){const s=document.createElement('i');s.className='spark';s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';s.style.animationDelay=(Math.random()*5)+'s';document.body.appendChild(s);}
+</script>
+</body>
+</html>
