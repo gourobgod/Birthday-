@@ -67,29 +67,14 @@ footer{margin-top:52px;font:9px Arial,sans-serif;letter-spacing:.2em;text-transf
   <footer>·Labannya Prova Prothoma</footer>
 </main>
 <script>
-const panels = document.querySelectorAll('.panel');
-
-document.querySelectorAll('[data-next]').forEach(button => {
-  button.addEventListener('click', () => {
-    const nextPanel = document.getElementById(button.dataset.next);
-
-    if (!nextPanel) return;
-
-    panels.forEach(panel => panel.classList.remove('active'));
-    nextPanel.classList.add('active');
-
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+document.querySelectorAll('[data-next]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    document.querySelectorAll('.panel').forEach(panel=>panel.classList.remove('active'));
+    document.getElementById(button.dataset.next).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
   });
 });
-
-for (let i = 0; i < 44; i++) {
-  const s = document.createElement('i');
-  s.className = 'spark';
-  s.style.left = Math.random() * 100 + '%';
-  s.style.top = Math.random() * 100 + '%';
-  s.style.animationDelay = Math.random() * 5 + 's';
-  document.body.appendChild(s);
-}
+for(let i=0;i<44;i++){const s=document.createElement('i');s.className='spark';s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';s.style.animationDelay=(Math.random()*5)+'s';document.body.appendChild(s);}
 </script>
 </body>
 </html>
